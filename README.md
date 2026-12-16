@@ -1,7 +1,8 @@
 # confluence-dl
 
 [![CI](https://github.com/eddieland/confluence-dl/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/eddieland/confluence-dl/actions/workflows/ci.yml)
-[![Release](https://github.com/eddieland/confluence-dl/actions/workflows/release.yml/badge.svg?event=push)](https://github.com/eddieland/confluence-dl/actions/workflows/release.yml)
+[![Release](https://img.shields.io/github/v/release/eddieland/confluence-dl)](https://github.com/eddieland/confluence-dl/releases/latest)
+[![License](https://img.shields.io/github/license/eddieland/confluence-dl)](LICENSE)
 
 A fast, intuitive CLI tool for exporting Confluence pages to Markdown.
 
