@@ -148,7 +148,7 @@ jobs:
           envsubst <.github/release-template.md >release_notes.md
 
       - name: Create Release
-        uses: softprops/action-gh-release@3bb12739c298aeb8a4eeaf626c5b8d85266b0e65 # v2.6.2 # zizmor: ignore[superfluous-actions] moving the release step to `gh release` is a change of its own
+        uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v2.6.2 # zizmor: ignore[superfluous-actions] moving the release step to `gh release` is a change of its own
         with:
           files: |
             ./confluence-dl-linux-x86_64-*.tar.gz
