@@ -6,6 +6,10 @@
 
 A fast, intuitive CLI tool for exporting Confluence pages to Markdown.
 
+<p align="center">
+  <img src="https://raw.githubusercontent.com/eddieland/confluence-dl/main/docs/logo.png" width="350" alt="confluence-dl logo"/>
+</p>
+
 ## Overview
 
 `confluence-dl` is a Rust-powered command-line utility that downloads Confluence pages and converts them to clean Markdown. Whether you need to backup documentation, migrate to a static site generator, or work offline, confluence-dl makes it simple.
