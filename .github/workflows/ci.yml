@@ -3,9 +3,9 @@ name: CI
 on:
   push:
     branches: [main]
+  # Every base branch, so a pull request stacked on another pull request also runs CI.
   pull_request:
     types: [opened, synchronize, reopened]
-    branches: [main]
 
 # Cancel existing runs for the same pull request (but give main branch builds unique groups)
 concurrency:
