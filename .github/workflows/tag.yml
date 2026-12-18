@@ -1,0 +1,45 @@
+name: Tag
+
+# Run by hand, this tags the head of a branch as the next release, as the eddieland-release-tagger App, behind the
+# `release` environment's reviewer. The work is the reusable workflow in eddieland/.github, which every eddieland
+# repository calls: its comments say how the tag is chosen and checked, and why the App creates it. A dry run
+# chooses and checks the tag, needs no approval, and creates nothing.
+on:
+  workflow_dispatch:
+    inputs:
+      bump:
+        description: The part of the highest version tag to raise
+        type: choice
+        options: [patch, minor, major]
+        default: patch
+      tag:
+        description: An exact tag to create in place of the bump, such as v1.0.0rc1
+        type: string
+      branch:
+        description: The branch whose head is tagged
+        type: string
+        default: main
+      dry-run:
+        description: Choose and check the tag, and create nothing
+        type: boolean
+        default: false
+
+permissions: {}
+
+# One at a time, so two runs cannot both read the same highest tag.
+concurrency:
+  group: ${{ github.workflow }}
+
+jobs:
+  tag:
+    uses: eddieland/.github/.github/workflows/tag.yml@3ccd64ac8c957f41cff611abf5411ec1856dbceb # main
+    permissions:
+      contents: read
+    # Our own workflow, pinned to a commit. It needs the `release` environment's key, which only inheriting passes.
+    secrets: inherit # zizmor: ignore[secrets-inherit]
+    with:
+      bump: ${{ inputs.bump }}
+      tag: ${{ inputs.tag }}
+      branch: ${{ inputs.branch }}
+      dry-run: ${{ inputs.dry-run }}
+      cargo: true
