@@ -216,11 +216,10 @@ See our [contribution guidelines](CONTRIBUTING.md) if you'd like to help impleme
 
 ## Installation
 
-### From Crates.io (Coming Soon)
+### Prebuilt binaries
 
-```bash
-cargo install confluence-dl
-```
+Each [release](https://github.com/eddieland/confluence-dl/releases/latest) has a binary for Linux and macOS on x86_64,
+with a SHA-256 checksum beside it.
 
 ### From Source
 
