@@ -4,7 +4,11 @@ version = "0.7.0"
 edition = "2024"
 authors = ["Edward Jones <e@eddie.land>"]
 description = "CLI for exporting Confluence spaces and pages to Markdown"
+license = "MIT"
+readme = "README.md"
 repository = "https://github.com/eddieland/confluence-dl"
+keywords = ["cli", "confluence", "documentation", "markdown"]
+categories = ["command-line-utilities"]
 
 [dependencies]
 anyhow = "1.0.102"
