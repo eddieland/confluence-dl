@@ -32,7 +32,7 @@ concurrency:
 
 jobs:
   tag:
-    uses: eddieland/.github/.github/workflows/tag.yml@97e296472932aa41c31fc28ee4183710927771c4 # main
+    uses: eddieland/.github/.github/workflows/tag.yml@97e296472932aa41c31fc28ee4183710927771c4 # main # zizmor: ignore[ref-version-mismatch]
     permissions:
       contents: read
     # Our own workflow, pinned to a commit. It needs the `release` environment's key, which only inheriting passes.
