@@ -218,8 +218,14 @@ See our [contribution guidelines](CONTRIBUTING.md) if you'd like to help impleme
 
 ### Prebuilt binaries
 
-Each [release](https://github.com/eddieland/confluence-dl/releases/latest) has a binary for Linux and macOS on x86_64,
-with a SHA-256 checksum beside it.
+Each [release](https://github.com/eddieland/confluence-dl/releases/latest) has these binaries, each with a SHA-256
+checksum beside it:
+
+| Platform | Archive |
+| --- | --- |
+| Linux, x86_64 | `confluence-dl-linux-x86_64-v<version>.tar.gz` |
+| macOS, Apple silicon | `confluence-dl-macos-aarch64-v<version>.tar.gz` |
+| macOS, Intel | `confluence-dl-macos-x86_64-v<version>.tar.gz` |
 
 ### From Source
 
