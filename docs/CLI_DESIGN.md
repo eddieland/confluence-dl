@@ -389,6 +389,82 @@ Suggestion:
   3. Update your .netrc file or use --token flag
 ```
 
+## Colors
+
+`ColorScheme` in `src/color.rs` provides semantic color methods. They detect what the terminal can do, respect the `--color` flag (auto/always/never), and return plain text when colors are off. The colors of `--help` are in `get_clap_styles()` in `src/cli.rs`.
+
+### Semantic Color Methods
+
+Use these methods instead of raw ANSI codes:
+
+| Method | Color | Use For | Example |
+|--------|-------|---------|---------|
+| `success()` | Green | Successful operations, confirmations | "✓ Downloaded 5 pages" |
+| `error()` | Bright Red (bold) | Error messages, failures | "✗ Failed to connect" |
+| `warning()` | Yellow | Warnings, cautionary messages | "⚠ File already exists" |
+| `info()` | Cyan | Informational messages | "Fetching page metadata..." |
+| `debug()` | Bright Black (gray) | Debug/verbose output | "API response: 200 OK" |
+| `emphasis()` | Bright White (bold) | Important text, headers | "Authentication:" |
+| `link()` | Blue (underlined) | URLs, clickable items | "https://confluence.example.com" |
+| `path()` | Magenta | File paths, directories | "./output/page.md" |
+| `number()` | Bright Blue | Numbers, metrics, counts | "42 pages" |
+| `code()` | Bright Green | Code snippets, commands | "`confluence-dl --help`" |
+| `dimmed()` | Gray (dimmed) | Secondary/less important text | "(optional)" |
+| `progress()` | Bright Cyan | Progress indicators, ongoing tasks | "Downloading..." |
+
+### Best Practices for Color Usage
+
+1. **Always Use Semantic Methods**
+   ```rust
+   // ✓ GOOD - Semantic and meaningful
+   println!("{} {}", colors.success("✓"), colors.info("Download complete"));
+
+   // ✗ BAD - Raw colors without meaning
+   println!("\x1b[32m✓\x1b[0m Download complete");
+   ```
+
+2. **Respect User Preferences**
+   ```rust
+   // ✓ GOOD - ColorScheme respects --color flag
+   let colors = ColorScheme::new(cli.behavior.color);
+   println!("{}", colors.error("Connection failed"));
+
+   // ✗ BAD - Forces colors regardless of user preference
+   println!("\x1b[31mConnection failed\x1b[0m");
+   ```
+
+3. **Never Rely Solely on Color**
+   ```rust
+   // ✓ GOOD - Icon + color conveys meaning
+   println!("{} {}", colors.success("✓"), colors.info("Success"));
+
+   // ✗ BAD - Only color, no visual indicator
+   println!("{}", colors.success("Success"));
+   ```
+
+4. **Consistent Color Meanings**
+   - Green = Success, positive outcomes
+   - Red = Errors, failures, stop
+   - Yellow = Warnings, caution
+   - Blue/Cyan = Information, links
+   - Magenta = Files/paths
+   - Gray = Diminished importance
+
+5. **Accessibility Considerations**
+   - Always include icons or text indicators (✓, ✗, ⚠, →)
+   - Ensure good contrast for readability
+   - Test with both light and dark terminal backgrounds
+   - Color should enhance, not replace, textual information
+
+### Testing Colors
+
+When adding new output:
+
+1. Test with `--color=always` to verify colors appear correct
+2. Test with `--color=never` to ensure output is still readable
+3. Test with both light and dark terminal backgrounds
+4. Verify icons render correctly in your terminal font
+
 ## Implementation Notes
 
 ### Page ID vs URL Handling

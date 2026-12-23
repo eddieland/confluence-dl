@@ -322,7 +322,7 @@ make release            # Build optimized binary
 
 **⚠️ This project uses `cargo-nextest` exclusively** - standard `cargo test` is not supported. See [`CONTRIBUTING.md`](CONTRIBUTING.md:1) for installation instructions.
 
-For detailed development guidelines and architecture notes, see [`AGENTS.md`](AGENTS.md:1).
+For the rules agents and humans follow here, see [`AGENTS.md`](AGENTS.md). [`docs/PARSING_ARCHITECTURE.md`](docs/PARSING_ARCHITECTURE.md) explains how a page becomes Markdown.
 
 ## License
 
